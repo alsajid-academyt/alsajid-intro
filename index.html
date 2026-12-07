@@ -753,7 +753,7 @@ footer {
   .wa-float { bottom:14px; left:14px; padding:10px 14px; font-size:.84rem; }
 }
 
-/* ===== بوابة كود الخصم وتأكيد قراءة الدورات الأربع ===== */
+/* ===== بوابة كود الخصم والتسلسل المتدرج للدورات الأربع ===== */
 .progress-pill {
   display:inline-flex;
   align-items:center;
@@ -893,21 +893,31 @@ footer {
   border:2px solid #9EF5BC;
 }
 
-/* حالة أيقونة الدورة (مكتملة / غير مكتملة) */
+/* حالة أيقونة الدورة (مقفولة / متاحة / مكتملة) */
+.course-icon-btn.locked {
+  opacity:.64;
+  border-style:dashed;
+  border-color:var(--line);
+}
+.course-icon-btn.locked:hover {
+  transform:none;
+  box-shadow:none;
+  border-color:var(--line);
+}
 .ci-status {
   display:inline-flex;
   align-items:center;
   gap:4px;
-  font-size:.72rem;
+  font-size:.71rem;
   font-weight:800;
   padding:2px 9px;
   border-radius:999px;
-  background:rgba(86,102,91,.12);
+  background:rgba(86,102,91,.13);
   color:var(--mut);
   margin-top:2px;
 }
 .course-icon-btn.active .ci-status {
-  background:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.18);
   color:#F6F3EB;
 }
 .course-icon-btn.done {
@@ -1175,7 +1185,7 @@ footer {
       </div>
       <div class="video-stage" id="bunnyVideoStage"></div>
       <div class="video-foot">
-        <span>🎁 بعد انتهاء المقطع، اقرأ تفاصيل الدورات الأربع بالأسفل وضع علامة (✓) أسفل كل دورة للحصول على كود الخصم وفتح الواتساب.</span>
+        <span>🎁 بعد انتهاء المقطع، اقرأ تفاصيل الدورات الأربع بالترتيب وضع علامة (✓) أسفل كل دورة للحصول على كود الخصم وفتح الواتساب.</span>
         <a class="btn-wa" id="underVideoWa" target="_blank" rel="noopener noreferrer">💬 تواصل معنا عبر واتساب</a>
       </div>
     </section>
@@ -1184,8 +1194,8 @@ footer {
     <section class="courses-panel" id="courses-section" aria-label="تفاصيل الدورات الأربع">
       <div class="courses-panel-head">
         <div>
-          <h2>🎓 منظومة الدورات الأربع — اقرأ تفاصيل كل دورة للحصول على كود الخصم</h2>
-          <p>اضغط على كل أيقونة بالترتيب، اقرأ التفاصيل كاملة، ثم ضع علامة (✓) أسفل كل دورة لتفعيل كود الخصم وزر الواتساب</p>
+          <h2>🎓 منظومة الدورات الأربع — مسار متدرّج (كل دورة تُسلّم التي تليها)</h2>
+          <p>ابدأ بالدورة الأولى، اقرأ تفاصيلها كاملة وضع علامة (✓) أسفلها لتُفتح لك الدورة التالية تلقائيًا حتى تحصل على كود الخصم وزر الواتساب</p>
         </div>
         <div class="progress-pill" id="progressPill">🔒 التقدم: 0 / 4 دورات</div>
       </div>
@@ -1193,9 +1203,9 @@ footer {
       <!-- لوحة متابعة القراءة وكود الخصم -->
       <div class="discount-gate-box" id="discountGateBox">
         <div class="dg-top">
-          <h3 id="dgTitle">🎁 أكمل قراءة الدورات الأربع للحصول على كود الخصم وفتح التواصل عبر واتساب</h3>
+          <h3 id="dgTitle">🎁 أكمل قراءة الدورات الأربع بالترتيب للحصول على كود الخصم وفتح الواتساب</h3>
         </div>
-        <p class="dg-sub" id="dgSub">لضمان وضوح تفاصيل المنظومة التدريبية كاملة، لن يُفتح زر الواتساب أو كود الخصم إلا بعد الاطلاع على الدورات الأربع ووضع علامة (✓) أسفل كل دورة.</p>
+        <p class="dg-sub" id="dgSub">المنظومة مصمّمة بترتيب متكامل: <strong>المعلم الرقمي المحترف ← إعداد معلمي القاعدة البغدادية ← التدريب العملي ← المعلم المستقل</strong>. ضع علامة (✓) أسفل كل دورة لتُفتح التالية تلقائيًا حتى يظهر كود الخصم ويُفتح الواتساب.</p>
 
         <div class="dg-bar-wrap">
           <div class="dg-bar-meta">
@@ -1217,52 +1227,96 @@ footer {
         </div>
       </div>
 
-      <!-- الأيقونات الأربع تحت الفيديو مباشرة -->
+      <!-- الأيقونات الأربع بالترتيب الصحيح تحت الفيديو مباشرة -->
       <div class="icon-grid-4" role="tablist" aria-label="اختيار الدورة">
-        <button type="button" class="course-icon-btn active" data-course="baghdadiyyah" role="tab" aria-selected="true">
-          <div class="ci-badge">📖</div>
-          <span class="ci-num">الدورة الأولى</span>
-          <span class="ci-title">إعداد معلمي القاعدة البغدادية</span>
-          <span class="ci-hint">التدرّج والورقات والملاحظات</span>
-          <span class="ci-status" id="status-baghdadiyyah">⬜ لم تُقرأ بعد</span>
-        </button>
-
-        <button type="button" class="course-icon-btn" data-course="independent" role="tab" aria-selected="false">
-          <div class="ci-badge">🚀</div>
-          <span class="ci-num">الدورة الثانية</span>
-          <span class="ci-title">دورة المعلم المستقل</span>
-          <span class="ci-hint">6 محاور عملية شاملة</span>
-          <span class="ci-status" id="status-independent">⬜ لم تُقرأ بعد</span>
-        </button>
-
-        <button type="button" class="course-icon-btn" data-course="digital" role="tab" aria-selected="false">
+        <button type="button" class="course-icon-btn active" data-course="digital" role="tab" aria-selected="true">
           <div class="ci-badge">💻</div>
-          <span class="ci-num">الدورة الثالثة</span>
+          <span class="ci-num">الدورة الأولى</span>
           <span class="ci-title">المعلم الرقمي المحترف</span>
           <span class="ci-hint">إدارة الحصة والتفاعل الذكي</span>
-          <span class="ci-status" id="status-digital">⬜ لم تُقرأ بعد</span>
+          <span class="ci-status" id="status-digital">⬜ ابدأ القراءة الآن</span>
         </button>
-
-        <button type="button" class="course-icon-btn" data-course="practical" role="tab" aria-selected="false">
+        <button type="button" class="course-icon-btn locked" data-course="baghdadiyyah" role="tab" aria-selected="false">
+          <div class="ci-badge">📖</div>
+          <span class="ci-num">الدورة الثانية</span>
+          <span class="ci-title">إعداد معلمي القاعدة البغدادية</span>
+          <span class="ci-hint">التدرّج والورقات والملاحظات</span>
+          <span class="ci-status" id="status-baghdadiyyah">🔒 تُفتح بعد الدورة الأولى</span>
+        </button>
+        <button type="button" class="course-icon-btn locked" data-course="practical" role="tab" aria-selected="false">
           <div class="ci-badge">🎯</div>
-          <span class="ci-num">الدورة الرابعة</span>
+          <span class="ci-num">الدورة الثالثة</span>
           <span class="ci-title">برنامج التدريب العملي</span>
           <span class="ci-hint">معايشة حقيقية لمدة شهر</span>
-          <span class="ci-status" id="status-practical">⬜ لم تُقرأ بعد</span>
+          <span class="ci-status" id="status-practical">🔒 تُفتح بعد الدورة الثانية</span>
+        </button>
+        <button type="button" class="course-icon-btn locked" data-course="independent" role="tab" aria-selected="false">
+          <div class="ci-badge">🚀</div>
+          <span class="ci-num">الدورة الرابعة</span>
+          <span class="ci-title">دورة المعلم المستقل</span>
+          <span class="ci-hint">6 محاور عملية شاملة</span>
+          <span class="ci-status" id="status-independent">🔒 تُفتح بعد الدورة الثالثة</span>
         </button>
       </div>
 
-      <!-- التفاصيل الكاملة لكل دورة دون اختصار -->
+      <!-- التفاصيل الكاملة لكل دورة دون اختصار بالترتيب الصحيح -->
       <div class="course-details-stack" id="courseDetailsStack">
 
-        <!-- الدورة 1: إعداد معلمي القاعدة البغدادية (النص الكامل) -->
-        <article class="detail-card show" id="course-baghdadiyyah">
+<article class="detail-card show" id="course-digital">
+          <div class="detail-head geo-bg">
+            <div>
+              <h3>💻 دورة المعلم الرقمي المحترف</h3>
+              <small>6 محاضرات مسجلة + كتاب خاص بالدورة لبناء مهارات إدارة الحصة والتفاعل الرقمي الاحترافي</small>
+            </div>
+            <span class="bunny-pill">الدورة 1 من 4</span>
+          </div>
+          <div class="detail-body">
+            <p>تأتي دورة <strong>المعلم الرقمي المحترف</strong> لتعالج الجزء الأكبر من نجاح الحصة الأونلاين — وهو <strong>مهارات المعلم وإدارة الحصة والتفاعل الحي مع الطالب</strong> (التي تمثل 50% من تكوين المعلم المحترف).</p>
+            <div class="axis-grid">
+              <div class="axis-card">
+                <h4>📌 أبرز ما تتناوله المحاضرات الست المسجلة</h4>
+                <ul class="check-list">
+                  <li><span>✅</span><span>إدارة حصص <strong class="en">Zoom</strong> والأدوات التفاعلية ومشاركة الشاشة والسبورة باحترافية عالية.</span></li>
+                  <li><span>✅</span><span>تخطيط الدروس وبناء تسلسل واضح للحصة يمنع الملل ويحافظ على تركيز الطالب.</span></li>
+                  <li><span>✅</span><span>فهم نفسية الطلاب (الأطفال والناشئة والكبار) والتعامل المرن مع أنماطهم المختلفة.</span></li>
+                  <li><span>✅</span><span>فنون التصحيح الذكي للأخطاء دون إحباط الطالب أو كسر ثقته بنفسه.</span></li>
+                  <li><span>✅</span><span>أساليب التفاعل العملي وكسر الجمود داخل الحصة الأونلاين.</span></li>
+                  <li><span>✅</span><span>مرفق مع الدورة <strong>كتاب علمي وعملي خاص بالدورة</strong> ليكون مرجعًا دائمًا للمعلم.</span></li>
+                </ul>
+              </div>
+              <div class="axis-card">
+                <h4>📌 لماذا تُعد هذه الدورة ركيزة أساسية؟</h4>
+                <ul class="check-list">
+                  <li><span>✅</span><span>لأن ما يميز المعلم المحترف ليس المعلومات وحدها، بل التفاعل والمرونة وإدارة الحصة بصورة صحيحة.</span></li>
+                  <li><span>✅</span><span>تتكامل مباشرة مع دورة القاعدة البغدادية ودورة المعلم المستقل لتخرج بمعلم متكامل الأداء.</span></li>
+                  <li><span>✅</span><span>وصول دائم للمحاضرات المسجلة والكتاب الخاص بالدورة للرجوع إليها في أي وقت.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="read-confirm-box" id="confirmBox-digital">
+              <label class="read-check-label" for="cb-digital">
+                <input type="checkbox" class="course-read-cb" id="cb-digital" data-course="digital" disabled>
+                <span>
+                  أؤكد أنني قرأتُ تفاصيل «دورة المعلم الرقمي المحترف» كاملة
+                  <small class="read-wait-hint" id="hint-digital">اقرأ تفاصيل هذه الدورة (يتاح التأكيد خلال 3 ثوانٍ)...</small>
+                </span>
+              </label>
+              <button type="button" class="btn-next-course" id="nextBtn-digital" data-next="baghdadiyyah">الانتقال إلى الدورة الثانية: إعداد معلمي القاعدة البغدادية ←</button>
+            </div>
+          </div>
+          <div class="detail-foot">
+            <span>هل ترغب في الاشتراك أو الاستفسار عن دورة المعلم الرقمي المحترف؟</span>
+            <a class="btn-wa course-wa-btn" data-cname="دورة المعلم الرقمي المحترف" target="_blank" rel="noopener noreferrer">💬 استفسر عن هذه الدورة عبر واتساب</a>
+          </div>
+        </article>
+<article class="detail-card" id="course-baghdadiyyah">
           <div class="detail-head geo-bg">
             <div>
               <h3>📖 دورة إعداد معلمي القاعدة البغدادية</h3>
               <small>شرح تدرّجي عملي للقاعدة البغدادية باللغة الإنجليزية + كتاب علمي وورقات مساعدة تحت كل محاضرة</small>
             </div>
-            <span class="bunny-pill">الدورة 1 من 4</span>
+            <span class="bunny-pill">الدورة 2 من 4</span>
           </div>
           <div class="detail-body">
             <p class="greet-line">السلام عليكم ورحمة الله وبركاته<br>كيف حالكم جميعًا؟</p>
@@ -1289,7 +1343,7 @@ footer {
                   <small class="read-wait-hint" id="hint-baghdadiyyah">اقرأ تفاصيل هذه الدورة (يتاح التأكيد خلال 3 ثوانٍ)...</small>
                 </span>
               </label>
-              <button type="button" class="btn-next-course" id="nextBtn-baghdadiyyah" data-next="independent">الانتقال إلى دورة المعلم المستقل ←</button>
+              <button type="button" class="btn-next-course" id="nextBtn-baghdadiyyah" data-next="practical">الانتقال إلى الدورة الثالثة: برنامج التدريب العملي ←</button>
             </div>
           </div>
           <div class="detail-foot">
@@ -1297,15 +1351,60 @@ footer {
             <a class="btn-wa course-wa-btn" data-cname="دورة إعداد معلمي القاعدة البغدادية" target="_blank" rel="noopener noreferrer">💬 استفسر عن هذه الدورة عبر واتساب</a>
           </div>
         </article>
+<article class="detail-card" id="course-practical">
+          <div class="detail-head geo-bg">
+            <div>
+              <h3>🎯 برنامج التدريب العملي (بالمعايشة الحقيقية)</h3>
+              <small>تطبيق عملي مكثف لمدة شهر كامل يحوّل المعرفة النظرية إلى مهارة تدريس حقيقية بثقة تامة</small>
+            </div>
+            <span class="bunny-pill">الدورة 3 من 4</span>
+          </div>
+          <div class="detail-body">
+            <p>يهدف <strong>برنامج التدريب العملي</strong> إلى نقل المتدرب من مجرد الاستماع للمحاضرات إلى <strong>الممارسة الميدانية الحقيقية</strong> لمدة شهر كامل، لكسر رهبة الأداء وبناء ثقة راسخة قبل وأثناء التدريس الفعلي للطلاب.</p>
+            <div class="axis-grid">
+              <div class="axis-card">
+                <h4>📌 نظام العمل داخل التدريب العملي</h4>
+                <ul class="check-list">
+                  <li><span>✅</span><span><strong>معايشة حصص حقيقية</strong> والتعرف المباشر على تفاصيل إدارة الحصة الواقعية.</span></li>
+                  <li><span>✅</span><span><strong>نظام المجموعات الرباعية</strong> لمحاكاة التدريس وتبادل الأدوار بين المتدربين (تمثيل دور المعلم ودور الطالب).</span></li>
+                  <li><span>✅</span><span>توجيهات عملية وتغذية راجعة مباشرة لتقويم الأداء الصفي وكسر رهبة الشرح أونلاين.</span></li>
+                  <li><span>✅</span><span>التركيز على استخراج وتوظيف الجمل الإنجليزية الوظيفية اللازمة لمواقف الحصة الفعلية.</span></li>
+                  <li><span>✅</span><span>التدرب على التعامل مع أخطاء الطلاب الشائعة وأساليب تصحيحها بمرونة وهدوء.</span></li>
+                </ul>
+              </div>
+              <div class="axis-card">
+                <h4>📌 ثمرة البرنامج بعد انتهاء الشهر</h4>
+                <ul class="check-list">
+                  <li><span>✅</span><span>كسر حاجز الخوف والتردد عند فتح الكاميرا وإدارة أول حصة مع طالب غير ناطق بالعربية.</span></li>
+                  <li><span>✅</span><span>امتلاك حصيلة عملية من المواقف الميدانية المجربة بدلًا من التنظير المجرد.</span></li>
+                  <li><span>✅</span><span>جاهزية حقيقية لخوض المقابلات (الإنترفيو) والحصص التجريبية بثقة واتزان.</span></li>
+                </ul>
+              </div>
+            </div>
 
-        <!-- الدورة 2: دورة المعلم المستقل (النص الكامل بكل محاوره الـ 6) -->
-        <article class="detail-card" id="course-independent">
+            <div class="read-confirm-box" id="confirmBox-practical">
+              <label class="read-check-label" for="cb-practical">
+                <input type="checkbox" class="course-read-cb" id="cb-practical" data-course="practical" disabled>
+                <span>
+                  أؤكد أنني قرأتُ تفاصيل «برنامج التدريب العملي» كاملة
+                  <small class="read-wait-hint" id="hint-practical">اقرأ تفاصيل هذه الدورة (يتاح التأكيد خلال 3 ثوانٍ)...</small>
+                </span>
+              </label>
+              <button type="button" class="btn-next-course" id="nextBtn-practical" data-next="independent">الانتقال إلى الدورة الرابعة: دورة المعلم المستقل ←</button>
+            </div>
+          </div>
+          <div class="detail-foot">
+            <span>هل ترغب في الاشتراك أو الاستفسار عن برنامج التدريب العملي؟</span>
+            <a class="btn-wa course-wa-btn" data-cname="برنامج التدريب العملي" target="_blank" rel="noopener noreferrer">💬 استفسر عن هذا البرنامج عبر واتساب</a>
+          </div>
+        </article>
+<article class="detail-card" id="course-independent">
           <div class="detail-head geo-bg">
             <div>
               <h3>🚀 دورة المعلم المستقل</h3>
               <small>خلاصة تجربة عملية من ستة محاور رئيسية تنقلك من مرحلة التعلم إلى العمل الحقيقي باحتراف</small>
             </div>
-            <span class="bunny-pill">الدورة 2 من 4</span>
+            <span class="bunny-pill">الدورة 4 من 4</span>
           </div>
           <div class="detail-body">
             <p class="greet-line">السلام عليكم ورحمة الله وبركاته<br>مرحبًا بكم في دورة المعلم المستقل.</p>
@@ -1401,111 +1500,12 @@ footer {
                   <small class="read-wait-hint" id="hint-independent">اقرأ تفاصيل هذه الدورة (يتاح التأكيد خلال 3 ثوانٍ)...</small>
                 </span>
               </label>
-              <button type="button" class="btn-next-course" id="nextBtn-independent" data-next="digital">الانتقال إلى دورة المعلم الرقمي المحترف ←</button>
+              <button type="button" class="btn-next-course" id="nextBtn-independent" data-next="">🎁 عرض كود الخصم الآن ↑</button>
             </div>
           </div>
           <div class="detail-foot">
             <span>هل ترغب في الاشتراك أو الاستفسار عن دورة المعلم المستقل؟</span>
             <a class="btn-wa course-wa-btn" data-cname="دورة المعلم المستقل" target="_blank" rel="noopener noreferrer">💬 استفسر عن هذه الدورة عبر واتساب</a>
-          </div>
-        </article>
-
-        <!-- الدورة 3: المعلم الرقمي المحترف -->
-        <article class="detail-card" id="course-digital">
-          <div class="detail-head geo-bg">
-            <div>
-              <h3>💻 دورة المعلم الرقمي المحترف</h3>
-              <small>6 محاضرات مسجلة + كتاب خاص بالدورة لبناء مهارات إدارة الحصة والتفاعل الرقمي الاحترافي</small>
-            </div>
-            <span class="bunny-pill">الدورة 3 من 4</span>
-          </div>
-          <div class="detail-body">
-            <p>تأتي دورة <strong>المعلم الرقمي المحترف</strong> لتعالج الجزء الأكبر من نجاح الحصة الأونلاين — وهو <strong>مهارات المعلم وإدارة الحصة والتفاعل الحي مع الطالب</strong> (التي تمثل 50% من تكوين المعلم المحترف).</p>
-            <div class="axis-grid">
-              <div class="axis-card">
-                <h4>📌 أبرز ما تتناوله المحاضرات الست المسجلة</h4>
-                <ul class="check-list">
-                  <li><span>✅</span><span>إدارة حصص <strong class="en">Zoom</strong> والأدوات التفاعلية ومشاركة الشاشة والسبورة باحترافية عالية.</span></li>
-                  <li><span>✅</span><span>تخطيط الدروس وبناء تسلسل واضح للحصة يمنع الملل ويحافظ على تركيز الطالب.</span></li>
-                  <li><span>✅</span><span>فهم نفسية الطلاب (الأطفال والناشئة والكبار) والتعامل المرن مع أنماطهم المختلفة.</span></li>
-                  <li><span>✅</span><span>فنون التصحيح الذكي للأخطاء دون إحباط الطالب أو كسر ثقته بنفسه.</span></li>
-                  <li><span>✅</span><span>أساليب التفاعل العملي وكسر الجمود داخل الحصة الأونلاين.</span></li>
-                  <li><span>✅</span><span>مرفق مع الدورة <strong>كتاب علمي وعملي خاص بالدورة</strong> ليكون مرجعًا دائمًا للمعلم.</span></li>
-                </ul>
-              </div>
-              <div class="axis-card">
-                <h4>📌 لماذا تُعد هذه الدورة ركيزة أساسية؟</h4>
-                <ul class="check-list">
-                  <li><span>✅</span><span>لأن ما يميز المعلم المحترف ليس المعلومات وحدها، بل التفاعل والمرونة وإدارة الحصة بصورة صحيحة.</span></li>
-                  <li><span>✅</span><span>تتكامل مباشرة مع دورة القاعدة البغدادية ودورة المعلم المستقل لتخرج بمعلم متكامل الأداء.</span></li>
-                  <li><span>✅</span><span>وصول دائم للمحاضرات المسجلة والكتاب الخاص بالدورة للرجوع إليها في أي وقت.</span></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="read-confirm-box" id="confirmBox-digital">
-              <label class="read-check-label" for="cb-digital">
-                <input type="checkbox" class="course-read-cb" id="cb-digital" data-course="digital" disabled>
-                <span>
-                  أؤكد أنني قرأتُ تفاصيل «دورة المعلم الرقمي المحترف» كاملة
-                  <small class="read-wait-hint" id="hint-digital">اقرأ تفاصيل هذه الدورة (يتاح التأكيد خلال 3 ثوانٍ)...</small>
-                </span>
-              </label>
-              <button type="button" class="btn-next-course" id="nextBtn-digital" data-next="practical">الانتقال إلى برنامج التدريب العملي ←</button>
-            </div>
-          </div>
-          <div class="detail-foot">
-            <span>هل ترغب في الاشتراك أو الاستفسار عن دورة المعلم الرقمي المحترف؟</span>
-            <a class="btn-wa course-wa-btn" data-cname="دورة المعلم الرقمي المحترف" target="_blank" rel="noopener noreferrer">💬 استفسر عن هذه الدورة عبر واتساب</a>
-          </div>
-        </article>
-
-        <!-- الدورة 4: برنامج التدريب العملي -->
-        <article class="detail-card" id="course-practical">
-          <div class="detail-head geo-bg">
-            <div>
-              <h3>🎯 برنامج التدريب العملي (بالمعايشة الحقيقية)</h3>
-              <small>تطبيق عملي مكثف لمدة شهر كامل يحوّل المعرفة النظرية إلى مهارة تدريس حقيقية بثقة تامة</small>
-            </div>
-            <span class="bunny-pill">الدورة 4 من 4</span>
-          </div>
-          <div class="detail-body">
-            <p>يهدف <strong>برنامج التدريب العملي</strong> إلى نقل المتدرب من مجرد الاستماع للمحاضرات إلى <strong>الممارسة الميدانية الحقيقية</strong> لمدة شهر كامل، لكسر رهبة الأداء وبناء ثقة راسخة قبل وأثناء التدريس الفعلي للطلاب.</p>
-            <div class="axis-grid">
-              <div class="axis-card">
-                <h4>📌 نظام العمل داخل التدريب العملي</h4>
-                <ul class="check-list">
-                  <li><span>✅</span><span><strong>معايشة حصص حقيقية</strong> والتعرف المباشر على تفاصيل إدارة الحصة الواقعية.</span></li>
-                  <li><span>✅</span><span><strong>نظام المجموعات الرباعية</strong> لمحاكاة التدريس وتبادل الأدوار بين المتدربين (تمثيل دور المعلم ودور الطالب).</span></li>
-                  <li><span>✅</span><span>توجيهات عملية وتغذية راجعة مباشرة لتقويم الأداء الصفي وكسر رهبة الشرح أونلاين.</span></li>
-                  <li><span>✅</span><span>التركيز على استخراج وتوظيف الجمل الإنجليزية الوظيفية اللازمة لمواقف الحصة الفعلية.</span></li>
-                  <li><span>✅</span><span>التدرب على التعامل مع أخطاء الطلاب الشائعة وأساليب تصحيحها بمرونة وهدوء.</span></li>
-                </ul>
-              </div>
-              <div class="axis-card">
-                <h4>📌 ثمرة البرنامج بعد انتهاء الشهر</h4>
-                <ul class="check-list">
-                  <li><span>✅</span><span>كسر حاجز الخوف والتردد عند فتح الكاميرا وإدارة أول حصة مع طالب غير ناطق بالعربية.</span></li>
-                  <li><span>✅</span><span>امتلاك حصيلة عملية من المواقف الميدانية المجربة بدلًا من التنظير المجرد.</span></li>
-                  <li><span>✅</span><span>جاهزية حقيقية لخوض المقابلات (الإنترفيو) والحصص التجريبية بثقة واتزان.</span></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="read-confirm-box" id="confirmBox-practical">
-              <label class="read-check-label" for="cb-practical">
-                <input type="checkbox" class="course-read-cb" id="cb-practical" data-course="practical" disabled>
-                <span>
-                  أؤكد أنني قرأتُ تفاصيل «برنامج التدريب العملي» كاملة
-                  <small class="read-wait-hint" id="hint-practical">اقرأ تفاصيل هذه الدورة (يتاح التأكيد خلال 3 ثوانٍ)...</small>
-                </span>
-              </label>
-              <button type="button" class="btn-next-course" id="nextBtn-practical" data-next="">🎁 عرض كود الخصم الآن ↑</button>
-            </div>
-          </div>
-          <div class="detail-foot">
-            <span>هل ترغب في الاشتراك أو الاستفسار عن برنامج التدريب العملي؟</span>
-            <a class="btn-wa course-wa-btn" data-cname="برنامج التدريب العملي" target="_blank" rel="noopener noreferrer">💬 استفسر عن هذا البرنامج عبر واتساب</a>
           </div>
         </article>
 
@@ -1516,7 +1516,7 @@ footer {
 </div>
 
 <footer>
-  <p>© أكاديمية الساجد — <span class="en">Al-Sajid Academy</span> · بإشراف الأستاذ ياسر عبد الستار · للتواصل عبر واتساب والحصول على كود الخصم: أكمل قراءة تفاصيل الدورات الأربع بالأعلى.</p>
+  <p>© أكاديمية الساجد — <span class="en">Al-Sajid Academy</span> · بإشراف الأستاذ ياسر عبد الستار · للتواصل عبر واتساب والحصول على كود الخصم: أكمل قراءة تفاصيل الدورات الأربع بالترتيب بالأعلى.</p>
 </footer>
 
 <!-- زر الواتساب العائم الدائم -->
@@ -1562,7 +1562,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 3600);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 3800);
 }
 
 // مشغّل الفيديو التعريفي على منصة Bunny Stream
@@ -1586,23 +1586,30 @@ if (BUNNY_INTRO_URL && BUNNY_INTRO_URL.trim().startsWith("http")) {
 }
 
 // =========================================================================
-// بوابة كود الخصم: لا يُفتح كود الخصم أو الواتساب إلا بعد قراءة الـ 4 دورات
+// بوابة كود الخصم والتسلسل المتدرج (كل دورة تُسلّم التي تليها):
+// 1. المعلم الرقمي المحترف -> 2. إعداد معلمي القاعدة البغدادية -> 3. التدريب العملي -> 4. المعلم المستقل
 // =========================================================================
-const COURSE_KEYS = ["baghdadiyyah", "independent", "digital", "practical"];
-const STORAGE_KEY = "alsajid:intro_read_courses_v1";
+const COURSE_META = [
+  { key: "digital",      orderLabel: "الدورة الأولى",  title: "المعلم الرقمي المحترف" },
+  { key: "baghdadiyyah", orderLabel: "الدورة الثانية", title: "إعداد معلمي القاعدة البغدادية" },
+  { key: "practical",    orderLabel: "الدورة الثالثة", title: "برنامج التدريب العملي" },
+  { key: "independent",  orderLabel: "الدورة الرابعة", title: "دورة المعلم المستقل" }
+];
+const COURSE_KEYS = COURSE_META.map(c => c.key);
+const STORAGE_KEY = "alsajid:intro_read_courses_v2";
 const READ_WAIT_SECONDS = 3;
 
 const readState = {
-  baghdadiyyah: false,
-  independent: false,
   digital: false,
-  practical: false
+  baghdadiyyah: false,
+  practical: false,
+  independent: false
 };
 const unlockedCheckboxes = {
-  baghdadiyyah: false,
-  independent: false,
   digital: false,
-  practical: false
+  baghdadiyyah: false,
+  practical: false,
+  independent: false
 };
 const waitTimers = {};
 
@@ -1633,6 +1640,17 @@ function getFirstUnreadCourse() {
   return COURSE_KEYS.find(k => !readState[k]) || null;
 }
 
+// الدورة تكون مفتوحة إذا كانت الأولى، أو تم تأكيد الدورة التي تسبقها مباشرة، أو كانت مقروءة بالفعل
+function isCourseUnlocked(key) {
+  const idx = COURSE_KEYS.indexOf(key);
+  if (idx <= 0) return true;
+  if (readState[key]) return true;
+  for (let i = 0; i < idx; i++) {
+    if (!readState[COURSE_KEYS[i]]) return false;
+  }
+  return true;
+}
+
 function startCourseReadTimer(key) {
   const cb = document.getElementById("cb-" + key);
   const hint = document.getElementById("hint-" + key);
@@ -1644,11 +1662,11 @@ function startCourseReadTimer(key) {
     box.classList.remove("is-waiting");
     hint.textContent = readState[key]
       ? "✅ تم تأكيد قراءة هذه الدورة بنجاح"
-      : "اضغط على المربع أعلاه لتأكيد إتمام قراءة هذه الدورة";
+      : "اضغط على المربع أعلاه لتأكيد إتمام قراءة هذه الدورة والانتقال للتالية";
     return;
   }
 
-  if (waitTimers[key]) return; // العدّاد يعمل بالفعل لهذه الدورة
+  if (waitTimers[key]) return;
   let left = READ_WAIT_SECONDS;
   cb.disabled = true;
   box.classList.add("is-waiting");
@@ -1662,18 +1680,24 @@ function startCourseReadTimer(key) {
       unlockedCheckboxes[key] = true;
       cb.disabled = false;
       box.classList.remove("is-waiting");
-      hint.textContent = "اضغط على المربع أعلاه لتأكيد إتمام قراءة هذه الدورة";
+      hint.textContent = "اضغط على المربع أعلاه لتأكيد إتمام قراءة هذه الدورة والانتقال للتالية";
     } else {
       hint.textContent = "اقرأ تفاصيل هذه الدورة (يتاح التأكيد خلال " + left + (left === 1 ? " ثانية" : " ثوانٍ") + ")...";
     }
   }, 1000);
 }
 
-// التبديل التفاعلي بين أيقونات الدورات الأربع (دورة بدورة فقط لضمان قراءة التفاصيل)
 const iconBtns = Array.from(document.querySelectorAll(".course-icon-btn"));
 const detailCards = Array.from(document.querySelectorAll(".detail-card"));
 
 function selectCourse(key, shouldScroll) {
+  if (!isCourseUnlocked(key)) {
+    const currentKey = getFirstUnreadCourse() || COURSE_KEYS[0];
+    const currentMeta = COURSE_META.find(c => c.key === currentKey);
+    showToast("🔒 اقرأ " + currentMeta.orderLabel + " (" + currentMeta.title + ") أولًا وضع علامة (✓) أسفلها لتُفتح التالية تلقائيًا.");
+    selectCourse(currentKey, true);
+    return;
+  }
   iconBtns.forEach(b => {
     const isAct = b.dataset.course === key;
     b.classList.toggle("active", isAct);
@@ -1695,10 +1719,12 @@ iconBtns.forEach(btn => {
   });
 });
 
-// معالجة الضغط على مربعات التأكيد أسفل كل دورة
-COURSE_KEYS.forEach(key => {
+// معالجة التأكيد والتسليم التلقائي من كل دورة إلى الدورة التي تليها
+COURSE_META.forEach((meta, idx) => {
+  const key = meta.key;
   const cb = document.getElementById("cb-" + key);
   const nextBtn = document.getElementById("nextBtn-" + key);
+
   if (cb) {
     cb.checked = readState[key];
     cb.addEventListener("change", () => {
@@ -1713,13 +1739,20 @@ COURSE_KEYS.forEach(key => {
 
       if (cb.checked) {
         if (isAllCompleted() && !wasAllDone) {
-          showToast("🎉 مبارك! تم تفعيل كود الخصم (" + DISCOUNT_CODE + ") وفتح التواصل عبر واتساب.");
-          const gate = document.getElementById("discountGateBox");
-          if (gate) gate.scrollIntoView({ behavior:"smooth", block:"center" });
+          showToast("🎉 مبارك! أتممت قراءة الدورات الأربع — تم تفعيل كود الخصم (" + DISCOUNT_CODE + ") وفتح الواتساب.");
+          setTimeout(() => {
+            const gate = document.getElementById("discountGateBox");
+            if (gate) gate.scrollIntoView({ behavior:"smooth", block:"center" });
+          }, 450);
         } else {
-          const rem = COURSE_KEYS.length - getCompletedCount();
-          if (rem > 0) {
-            showToast("✅ تم تأكيد الدورة! متبقي " + rem + (rem === 1 ? " دورة واحدة" : " دورات") + " لفتح كود الخصم وواتساب.");
+          const nextMeta = COURSE_META[idx + 1];
+          const nextUnreadKey = (nextMeta && !readState[nextMeta.key]) ? nextMeta.key : getFirstUnreadCourse();
+          if (nextUnreadKey) {
+            const targetMeta = COURSE_META.find(c => c.key === nextUnreadKey);
+            showToast("✅ تم تأكيد " + meta.orderLabel + "! ننتقل الآن إلى " + targetMeta.orderLabel + ": " + targetMeta.title);
+            setTimeout(() => {
+              selectCourse(nextUnreadKey, true);
+            }, 600);
           }
         }
       }
@@ -1744,9 +1777,10 @@ function handleLockedWaClick(ev) {
   if (isAllCompleted()) return true;
   ev.preventDefault();
   const rem = COURSE_KEYS.length - getCompletedCount();
-  const nextUnread = getFirstUnreadCourse() || "baghdadiyyah";
+  const nextUnread = getFirstUnreadCourse() || COURSE_KEYS[0];
+  const nextMeta = COURSE_META.find(c => c.key === nextUnread);
   selectCourse(nextUnread, true);
-  showToast("🔒 لفتح الواتساب وكود الخصم، اقرأ الدورات الأربع وضع علامة (✓) أسفل كل دورة (متبقي " + rem + ").");
+  showToast("🔒 لفتح الواتساب وكود الخصم، أكمل قراءة " + nextMeta.orderLabel + " (" + nextMeta.title + ") وما يليها (متبقي " + rem + ").");
   return false;
 }
 
@@ -1805,18 +1839,20 @@ function updateAllUI() {
   if (gateBox) {
     gateBox.classList.toggle("unlocked", done);
     if (done) {
-      if (dgTitle) dgTitle.textContent = "🎉 مبارك! أتممت قراءة تفاصيل الدورات الأربع — إليك كود الخصم الخاص";
-      if (dgSub) dgSub.textContent = "انسخ الكود أو اضغط مباشرةً على زر الواتساب بالأسفل لإرساله إلينا وتفعيل خصمك الخاص فورًا:";
+      if (dgTitle) dgTitle.textContent = "🎉 مبارك! أتممت قراءة الدورات الأربع بالترتيب — إليك كود الخصم الخاص";
+      if (dgSub) dgSub.innerHTML = "انسخ الكود أو اضغط مباشرةً على زر الواتساب بالأسفل لإرساله إلينا وتفعيل خصمك الخاص فورًا:";
     } else {
-      if (dgTitle) dgTitle.textContent = "🎁 أكمل قراءة الدورات الأربع للحصول على كود الخصم وفتح التواصل عبر واتساب";
-      if (dgSub) dgSub.textContent = "لضمان وضوح تفاصيل المنظومة التدريبية كاملة، لن يُفتح زر الواتساب أو كود الخصم إلا بعد الاطلاع على الدورات الأربع ووضع علامة (✓) أسفل كل دورة.";
+      if (dgTitle) dgTitle.textContent = "🎁 أكمل قراءة الدورات الأربع بالترتيب للحصول على كود الخصم وفتح الواتساب";
+      if (dgSub) dgSub.innerHTML = "المنظومة مصمّمة بترتيب متكامل: <strong>المعلم الرقمي المحترف ← إعداد معلمي القاعدة البغدادية ← التدريب العملي ← المعلم المستقل</strong>. ضع علامة (✓) أسفل كل دورة لتُفتح التالية تلقائيًا حتى يظهر كود الخصم ويُفتح الواتساب.";
     }
   }
 
-  // تحديث حالة كل أيقونة وصندوق التأكيد أسفل كل دورة
+  // تحديث حالة كل أيقونة (مكتملة / متاحة للقراءة / مقفولة حتى انتهاء السابقة)
   const nextUnread = getFirstUnreadCourse();
-  COURSE_KEYS.forEach(key => {
+  COURSE_META.forEach((meta, idx) => {
+    const key = meta.key;
     const isRead = readState[key];
+    const unlocked = isCourseUnlocked(key);
     const iconBtn = document.querySelector('.course-icon-btn[data-course="' + key + '"]');
     const statusEl = document.getElementById("status-" + key);
     const box = document.getElementById("confirmBox-" + key);
@@ -1824,21 +1860,37 @@ function updateAllUI() {
     const hint = document.getElementById("hint-" + key);
     const nextBtn = document.getElementById("nextBtn-" + key);
 
-    if (iconBtn) iconBtn.classList.toggle("done", isRead);
-    if (statusEl) statusEl.textContent = isRead ? "✅ تمت القراءة" : "⬜ لم تُقرأ بعد";
+    if (iconBtn) {
+      iconBtn.classList.toggle("done", isRead);
+      iconBtn.classList.toggle("locked", !unlocked);
+    }
+    if (statusEl) {
+      if (isRead) {
+        statusEl.textContent = "✅ تمت القراءة";
+      } else if (unlocked) {
+        statusEl.textContent = "📖 متاحة للقراءة الآن";
+      } else {
+        statusEl.textContent = "🔒 تُفتح بعد " + COURSE_META[idx - 1].orderLabel;
+      }
+    }
     if (box) box.classList.toggle("is-checked", isRead);
     if (cb) cb.checked = isRead;
     if (hint && isRead) hint.textContent = "✅ تم تأكيد قراءة هذه الدورة بنجاح";
     if (nextBtn) {
       nextBtn.classList.toggle("show", isRead);
       if (isRead) {
-        nextBtn.textContent = nextUnread ? "الانتقال للدورة التالية ←" : "🎁 عرض كود الخصم الآن ↑";
+        if (nextUnread) {
+          const targetMeta = COURSE_META.find(c => c.key === nextUnread);
+          nextBtn.textContent = "الانتقال إلى " + targetMeta.orderLabel + ": " + targetMeta.title + " ←";
+        } else {
+          nextBtn.textContent = "🎁 عرض كود الخصم الآن ↑";
+        }
       }
     }
   });
 
   // تحديث حالة وروابط جميع أزرار الواتساب
-  const unlockedMsg = "السلام عليكم ورحمة الله وبركاته، قرأتُ تفاصيل الدورات الأربع كاملة على صفحة أكاديمية الساجد، وكود الخصم الخاص بي هو: " + DISCOUNT_CODE + " — أود الاستفسار عن الاشتراك والاستفادة من الخصم الخاص.";
+  const unlockedMsg = "السلام عليكم ورحمة الله وبركاته، قرأتُ تفاصيل الدورات الأربع كاملة بالترتيب على صفحة أكاديمية الساجد، وكود الخصم الخاص بي هو: " + DISCOUNT_CODE + " — أود الاستفسار عن الاشتراك والاستفادة من الخصم الخاص.";
 
   if (done) {
     const finalHref = waUrl(unlockedMsg);
@@ -1895,7 +1947,7 @@ function updateAllUI() {
 
 // التشغيل المبدئي
 updateAllUI();
-selectCourse(getFirstUnreadCourse() || "baghdadiyyah", false);
+selectCourse(getFirstUnreadCourse() || COURSE_KEYS[0], false);
 
 // تبديل المظهر الليلي / النهاري
 const themeBtn = document.getElementById("themeBtn");
